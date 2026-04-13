@@ -1,0 +1,550 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #ddd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000000;
+  overflow-x: hidden;
+}
+.logof {
+  width: 50px;
+  height: 50px;
+}
+
+/* =========================
+   HEADER / LOGO / MENU
+========================= */
+.header {
+  width: 96%;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: rgb(0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px;
+  gap: 20px;
+  animation: fadeDown 1s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.logof {
+  width: 100px;
+  height: 95px;
+  object-fit: contain;
+}
+.marca {
+  width: 200px;
+  height: 110px;
+  object-fit: contain;
+}
+.pg {
+  text-decoration: none;
+  color: rgb(238, 233, 233);
+  font-weight: bold;
+  font-size: 19px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+  text-decoration: line-through;
+  font-family: "Times New Roman", Times, serif;
+}
+.pg:hover {
+  color: #140642;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  border: 1px solid black;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.logo-text h1 {
+  font-size: 29px;
+  line-height: 1;
+}
+
+.logo-text p {
+  font-size: 12px;
+  color: rgb(255, 255, 255);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-left: auto;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.menu a {
+  text-decoration: none;
+  color: rgb(238, 233, 233);
+  font-weight: bold;
+  font-size: 25px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.menu a:hover {
+  color: #330cb6;
+  transform: translateY(-2px);
+}
+
+/* LINEA */
+hr {
+  margin: 0 40px;
+  border: 2px solid #f7eded;
+  color: #f7eded;
+  background-color: #d6cfcf;
+}
+
+.header-line {
+  width: 85%;
+  max-width: 1100px;
+  height: 2px;
+  background: rgb(255, 254, 254);
+  margin: 0 auto 10px auto;
+}
+
+/* =========================
+   PANTALLA DE BIENVENIDA
+========================= */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #504e4e, #000000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+#splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-box {
+  text-align: center;
+  color: white;
+  animation: zoomIn 1s ease;
+  max-width: 90%;
+}
+
+.welcome-box h1 {
+  font-size: clamp(28px, 6vw, 48px);
+  margin-bottom: 10px;
+}
+
+.welcome-box p {
+  font-size: clamp(14px, 3vw, 18px);
+  opacity: 0.9;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+#main-content {
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+#main-content.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.nav a {
+  text-decoration: none;
+  color: black;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.nav a:hover {
+  color: #6a3cff;
+  transform: translateY(-2px);
+}
+
+.header-line {
+  width: 85%;
+  max-width: 1100px;
+  height: 2px;
+  background: black;
+  margin: 0 auto 10px auto;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  width: 95%;
+  max-width: 1200px;
+  height: 700px; /* MÁS BAJITA */
+  margin: 0 auto 20px auto;
+  position: relative;
+  overflow: hidden;
+  background: #ddd;
+  border-radius: 4px;
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  background-color: none;
+  background-image: none;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay-content {
+  position: absolute;
+  inset: 0;
+  color: white;
+}
+
+.text-box {
+  position: absolute;
+  top: 40px;
+  left: 45px;
+
+  padding: 10px 16px;
+  width: 400px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.text-box h1 {
+  font-size: 35px;
+  border-bottom: none;
+  background: none;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.subtitle {
+  position: absolute;
+  top: 250px;
+  left: 60px;
+  font-size: 23px;
+  line-height: 1.5;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.buttons {
+  position: absolute;
+  top: 240px;
+  left: 25px;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 18px;
+  position: relative;
+  display: inline-block;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  color: #e8d8ff;
+}
+
+. .sketch-btn::before {
+  transform: rotate(2deg);
+}
+.btn {
+  border: solid 3px white;
+  border-radius: 50px;
+  top: 200px;
+}
+
+/* =========================
+   ANIMACIONES
+========================= */
+.animate-left {
+  animation: slideLeft 1.2s ease forwards;
+}
+
+.animate-up {
+  animation: slideUp 1.3s ease forwards;
+}
+
+.animate-up-delay {
+  animation: slideUp 1.6s ease forwards;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width: 992px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .logo-area {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .hero {
+    height: 340px;
+  }
+
+  .text-box {
+    width: 260px;
+    top: 25px;
+    left: 20px;
+  }
+
+  .text-box h1 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    top: 150px;
+    left: 35px;
+    font-size: 15px;
+  }
+
+  .buttons {
+    top: 210px;
+    left: 20px;
+    gap: 16px;
+  }
+
+  .btn {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+@media (max-width: 768px) {
+  .header {
+    width: 100%;
+    padding: 10px 15px;
+  }
+
+  .logo-area {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .logo-img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .brand-img {
+    height: 32px;
+    max-width: 180px;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+
+  .nav a {
+    font-size: 11px;
+  }
+
+  .header-line {
+    width: 92%;
+  }
+
+  .hero {
+    width: 100%;
+    height: 500px;
+    border-radius: 0;
+  }
+
+  .text-box {
+    width: 85%;
+    max-width: 280px;
+    top: 20px;
+    left: 15px;
+    padding: 8px 12px;
+  }
+
+  .text-box h1 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    top: 175px;
+    left: 20px;
+    font-size: 15px;
+    width: 85%;
+  }
+
+  .buttons {
+    top: 255px;
+    left: 15px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+@media (max-width: 480px) {
+  .hero {
+    height: 480px;
+  }
+
+  .text-box {
+    width: 88%;
+    left: 12px;
+  }
+
+  .text-box h1 {
+    font-size: 19px;
+  }
+
+  .subtitle {
+    top: 160px;
+    left: 15px;
+    font-size: 14px;
+  }
+
+  .buttons {
+    top: 235px;
+    left: 12px;
+  }
+
+  .nav a {
+    font-size: 10px;
+  }
+
+  .brand-img {
+    max-width: 150px;
+    height: 28px;
+  }
+}
